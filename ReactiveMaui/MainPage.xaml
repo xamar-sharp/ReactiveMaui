@@ -1,0 +1,42 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ReactiveMaui.MainPage" xmlns:local="clr-namespace:ReactiveMaui" x:DataType="local:WeatherViewModel" xmlns:reactiveui="http://reactiveui.net">
+
+    <StackLayout Padding="20" Spacing="15">
+
+        <!-- Дата -->
+        <Label Text="Date:" FontAttributes="Bold"/>
+        <DatePicker x:Name="DatePickerControl"
+                    Format="dd/MM/yyyy"
+                    HorizontalOptions="Fill"/>
+
+        <!-- Время -->
+        <Label Text="Time:" FontAttributes="Bold"/>
+        <TimePicker x:Name="TimePickerControl"
+                    Format="HH:mm:ss"
+                    HorizontalOptions="Fill"/>
+
+        <!-- Отображение значения -->
+        <Label Text="Current Value:" FontAttributes="Bold"/>
+        <Label x:Name="ValueLabel" 
+               FontSize="16"
+               LineBreakMode="WordWrap"/>
+
+        <!-- Команда ввода значения -->
+        <Button x:Name="EnterValueButton"
+                Text="Enter Value"
+                HorizontalOptions="Center"/>
+
+        <!-- Тестовая кнопка для CustomCommand -->
+        <Button Text="Test Custom Command (Save)"
+                Command="{Binding CustomCommand}"
+                CommandParameter="{x:Int32 456}"
+                HorizontalOptions="Center"/>
+
+        <Button Text="Test Custom Command (Other)"
+                Command="{Binding CustomCommand}"
+                CommandParameter="456"
+                HorizontalOptions="Center"/>
+    </StackLayout>
+</ContentPage>
